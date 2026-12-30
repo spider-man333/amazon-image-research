@@ -26,15 +26,17 @@
 
 ## 快速启动
 
-### 1. 配置密钥
+以下步骤适用于 Windows 10/11 x64、PowerShell、Git 和 Python 3.11 或更高版本。后端只使用 Python 标准库，无需安装 pip 依赖。仅运行前端测试时需要 Node.js（建议 22 或更新版本）。
 
-复制示例配置并填入卖家精灵 MCP V2 密钥：
+### 1. 获取代码并配置密钥
 
 ```powershell
-Copy-Item .env.example .env
+git clone https://github.com/spider-man333/amazon-image-research.git
+cd amazon-image-research
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-编辑 `.env`：
+编辑 `.env`，填入卖家精灵 MCP V2 密钥：
 
 ```text
 SELLERSPRITE_KEY=你的卖家精灵MCP密钥
@@ -44,14 +46,23 @@ SELLERSPRITE_KEY=你的卖家精灵MCP密钥
 
 ### 2. 启动本地服务
 
+在项目根目录运行以下命令，保持这个终端开启。按 `Ctrl+C` 停止服务。
+
 ```powershell
-cd D:\图搜数据
 python server.py
 ```
 
-研究台地址：<http://127.0.0.1:18765>
+打开 <http://127.0.0.1:18765>。只查 ASIN 或回看已有的本地历史时，无需专用浏览器。选择「ASIN 查询」，粘贴商品链接或 ASIN，点击「分析 ASIN」。手动查询的结果需点击「保存本次」才会写入历史。
 
 ### 3. 启动项目专用浏览器
+
+项目浏览器包不在 Git 仓库中。首次使用时执行准备脚本，它会从 Google Chrome for Testing 官方地址分段下载、校验 MD5 并解压：
+
+```powershell
+python prepare_browser.py
+```
+
+确认准备完成后启动专用浏览器：
 
 ```powershell
 python automate_browser.py
@@ -64,6 +75,20 @@ python automate_browser.py
 - 独立浏览器配置目录 `data/browser-profile/`
 
 首次运行需要在这个专用浏览器中完成卖家精灵登录。项目不会读取日常 Chrome 的 Cookie。
+
+## 更新项目
+
+本项目已绑定公开远端：<https://github.com/spider-man333/amazon-image-research>。
+
+```powershell
+git pull --ff-only origin main
+# 修改代码后运行验证
+git add .
+git commit -m "Describe the update"
+git push origin main
+```
+
+不要提交 `.env`、`data/`、浏览器包、浏览器配置、用户图片、历史记录或导出文件。项目根目录的 `CLAUDE.md` 是协作和同步规范。
 
 ## 图搜流程
 
