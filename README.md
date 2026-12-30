@@ -76,6 +76,16 @@ python automate_browser.py
 
 首次运行需要在这个专用浏览器中完成卖家精灵登录。项目不会读取日常 Chrome 的 Cookie。
 
+如果第一次启动后没有打开浏览器窗口，检查 `data/chrome-package/chrome-win64/chrome.exe` 是否存在，并重新运行 `python automate_browser.py`。如果页面顶部显示「请重启项目浏览器」或版本不是 `v1.2.0`，关闭所有项目专用浏览器窗口后重新启动；浏览器扩展只会在新窗口加载最新版本。
+
+### 手动加载助手（仅在自动加载失败时）
+
+1. 打开 `chrome://extensions/`。
+2. 开启右上角“开发者模式”。
+3. 点击“加载已解压的扩展”，选择项目的 `bridge` 文件夹。
+4. 官方卖家精灵插件应使用 `data/seller-package/extension` 目录加载；不要选择 `.crx` 文件本身。
+5. 刷新研究台，顶部应显示 `图搜已连接 · v1.2.0`。
+
 ## 更新项目
 
 本项目已绑定公开远端：<https://github.com/spider-man333/amazon-image-research>。
