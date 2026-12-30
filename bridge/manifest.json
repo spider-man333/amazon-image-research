@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "图搜研究台 · 本机助手",
+  "version": "1.2.0",
+  "description": "仅在本机研究台发起图搜后，连接亚马逊页面的卖家精灵相机并收集结果 ASIN。",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.amazon.com/*",
+    "https://www.amazon.co.uk/*",
+    "https://www.amazon.de/*",
+    "https://www.amazon.fr/*",
+    "https://www.amazon.it/*",
+    "https://www.amazon.es/*",
+    "https://www.amazon.co.jp/*",
+    "https://www.amazon.in/*"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*"
+      ],
+      "include_globs": [
+        "http://127.0.0.1:18765/*"
+      ],
+      "js": [
+        "local.js"
+      ]
+    },
+    {
+      "matches": [
+        "https://www.amazon.com/*",
+        "https://www.amazon.co.uk/*",
+        "https://www.amazon.de/*",
+        "https://www.amazon.fr/*",
+        "https://www.amazon.it/*",
+        "https://www.amazon.es/*",
+        "https://www.amazon.co.jp/*",
+        "https://www.amazon.in/*"
+      ],
+      "js": [
+        "amazon.js"
+      ]
+    }
+  ]
+}

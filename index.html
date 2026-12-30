@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>图搜选品研究台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<svg class="sprites" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="lens" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 012-2h4m6 0h4a2 2 0 012 2v4M3 15v4a2 2 0 002 2h4m12-6v4a2 2 0 01-2 2h-4"/><circle cx="12" cy="12" r="4"/></symbol>
+<symbol id="photo" viewBox="0 0 24 24"><path d="M12 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7M3 17l5-5 4 4 3-3 6 6M18 2v6m-3-3h6"/><circle cx="8" cy="8" r="1"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+</defs></svg>
+<header><div class="shell nav"><div class="logo"><svg><use href="#lens"/></svg></div><h1>图搜选品</h1><span class="subbrand">亚马逊商品研究台</span>
+<div class="connections"><button id="historyBtn" class="connection">历史记录</button><span class="connection" id="bridge">检测图搜助手</span><button id="connect" class="connection" title="重新连接卖家精灵"><span id="connectionText">检测 MCP</span></button></div></div></header>
+<main class="shell">
+<section class="panel setup">
+<div class="setupTop"><div class="seg" aria-label="选择商品来源"><button id="byImage" aria-pressed="true"><svg><use href="#photo"/></svg>图片搜索</button><button id="byId" aria-pressed="false">ASIN 查询</button></div>
+<label class="market">站点 <select id="market"></select></label></div>
+<div class="inputs"><div class="inputArea"><div id="imagePane">
+<button id="drop"><span class="frame"><svg><use href="#photo"/></svg></span><span><strong>拖入商品图片，或 <em>选择文件</em></strong><small>支持批量添加 JPG、PNG，单张不超过 4 MB</small></span></button>
+<input id="fileInput" type="file" accept="image/jpeg,image/png" multiple hidden><div id="previews"></div></div>
+<div id="asinPane" hidden><textarea id="asins" aria-label="ASIN 或商品链接" placeholder="粘贴 ASIN 或商品链接，用换行、空格或逗号分隔"></textarea></div></div>
+<aside><div class="row"><b>分析设置</b><span class="tag" id="firstPage">每图仅首页</span></div>
+<label><input id="allDetails" type="checkbox" checked>销量、搜索趋势和反查关键词</label>
+<label><input id="allPages" type="checkbox">取全部关键词页（额外扣次）</label>
+<label><input id="supplement" type="checkbox">补查缺失竞价（每 20 词另请求一次）</label>
+<button id="imageSearch" class="primary"><svg><use href="#lens"/></svg>图搜并自动分析</button><button id="research" class="primary" hidden>分析 ASIN</button><button id="stop" class="secondary" hidden>停止后续请求</button></aside></div>
+<div class="foot"><small id="plan"></small><details id="guide"><summary>使用说明</summary>图搜使用项目专用浏览器中的卖家精灵插件，图片会提交给 Amazon。每张图只取第一页，同一 ASIN 只分析一次。关键词翻页只影响反查词和 ABA，不会翻图搜页。插件更新后请重新加载本机助手并刷新研究台。</details></div>
+</section>
+<section class="panel board">
+<div class="heading"><div><div class="row"><h2>商品对比</h2><span class="tag" id="count">0</span></div><p id="resultStatus" role="status">等待添加图片</p></div>
+<div class="tools"><span class="bill">本次扣次 <b id="charged">—</b>　剩余 <b id="remaining">—</b></span><button id="export" disabled><svg><use href="#download"/></svg>商品 CSV</button><button id="json" disabled>完整 JSON</button><button id="saveHistory" disabled>保存本次</button></div></div>
+<div id="alerts" role="alert"></div><div id="results"></div>
+</section>
+<p class="note">父体 30 天为逐日预测之和，须覆盖完整 30 天，并非全部变体实销合计。子体为 Amazon 销量快照。上架日期可能由首评日期补齐。「—」表示暂无数据。</p>
+</main>
+<dialog id="historyDialog" aria-label="历史记录"><div class="historyHead"><div><h2>历史记录</h2><p>保存在本机项目目录，可随时重新打开分析结果。</p></div><button id="closeHistory">×</button></div><div id="historyList" class="historyList"></div></dialog>
+<dialog id="detail" aria-label="商品分析"><button id="close" aria-label="关闭明细">×</button><div id="analysis"></div></dialog>
+<script src="/app.js"></script></body></html>

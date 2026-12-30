@@ -1,0 +1,150 @@
+# 图搜选品研究台
+
+本项目是一个本地运行的 Amazon 图片选品研究台：使用卖家精灵浏览器插件完成 Amazon StyleSnap 图搜，自动收集第一页 ASIN，然后通过卖家精灵 MCP V2 查询商品、销量、趋势、流量词和 PPC 参考竞价。
+
+## 功能
+
+- 单张或批量上传 JPG / PNG 图片
+- 项目专用 Chromium 浏览器和独立浏览器配置
+- 自动打开 Amazon StyleSnap 并注入图片
+- 每张图片只采集图搜第一页，避免无控制地扩大结果和额度消耗
+- 多张图片结果自动去重
+- 同一 ASIN 只分析一次，同一父体只查询一次
+- 商品主图、标题、品牌、价格、上架时间
+- 父体近 30 天逐日预测销量及覆盖天数
+- 子体近 30 天销量快照
+- 父体 / 子体月度销量趋势
+- 核心流量词搜索趋势
+- 近 30 天流量词分布
+- ASIN 反查关键词和 ABA 反查
+- PPC 参考竞价：精准、词组、广泛匹配
+- 可选批量补查缺失 PPC 竞价
+- 图搜分析完成后自动保存本地历史记录
+- 历史记录打开、查看、删除，不重新消耗 MCP 额度
+- 商品 CSV、完整 JSON、关键词 CSV 导出
+- 本地 MCP 健康检查、扣次和剩余额度展示
+
+## 快速启动
+
+### 1. 配置密钥
+
+复制示例配置并填入卖家精灵 MCP V2 密钥：
+
+```powershell
+Copy-Item .env.example .env
+```
+
+编辑 `.env`：
+
+```text
+SELLERSPRITE_KEY=你的卖家精灵MCP密钥
+```
+
+`.env` 只在本机使用，已被 Git 忽略，不能提交。
+
+### 2. 启动本地服务
+
+```powershell
+cd D:\图搜数据
+python server.py
+```
+
+研究台地址：<http://127.0.0.1:18765>
+
+### 3. 启动项目专用浏览器
+
+```powershell
+python automate_browser.py
+```
+
+专用浏览器会加载：
+
+- 项目内 `bridge` 自动化助手
+- 官方卖家精灵插件
+- 独立浏览器配置目录 `data/browser-profile/`
+
+首次运行需要在这个专用浏览器中完成卖家精灵登录。项目不会读取日常 Chrome 的 Cookie。
+
+## 图搜流程
+
+1. 打开研究台。
+2. 选择“图片搜索”。
+3. 上传一张或多张图片。
+4. 点击“图搜并自动分析”。
+5. 项目打开 Amazon StyleSnap，自动注入图片。
+6. 每张图片只采集第一页商品 ASIN。
+7. ASIN 去重后自动调用卖家精灵 MCP 分析。
+8. 分析完成后自动保存到 `data/history/`。
+
+如果图搜助手版本未更新，关闭项目专用浏览器后重新执行：
+
+```powershell
+python automate_browser.py
+```
+
+## 历史记录
+
+每次图搜分析完成后自动保存。页面顶部的“历史记录”可以：
+
+- 查看历史研究列表
+- 重新打开商品和趋势详情
+- 查看已保存的关键词和 PPC 数据
+- 删除本地记录
+
+历史回看读取本地 JSON，不会再次调用卖家精灵 MCP。
+
+## PPC 口径
+
+页面展示的是卖家精灵返回的 PPC 参考竞价，不是广告账户实际产生的实付 CPC。可以在关键词详情中切换：
+
+- 精准匹配
+- 词组匹配
+- 广泛匹配
+
+“补查缺失竞价”会使用 `keyword_batch_info`，每批最多 20 个关键词，并可能额外消耗卖家精灵调用次数。
+
+## 目录说明
+
+| 路径 | 说明 |
+|---|---|
+| `server.py` | 本地 HTTP 服务、MCP V2 客户端、历史记录 API |
+| `index.html` | 页面结构 |
+| `style.css` | 研究台样式、响应式布局、暗色模式 |
+| `app.js` | 图搜任务、自动分析、历史记录、图表和导出 |
+| `bridge/` | 项目浏览器扩展，连接本地页面、Amazon 和卖家精灵插件 |
+| `automate_browser.py` | 启动项目专用 Chromium |
+| `test_server.py` | Python 后端测试 |
+| `test_ui.js` | 前端和 StyleSnap 桥接测试 |
+| `CLAUDE.md` | 项目协作、验证和同步规范 |
+
+## 验证
+
+```powershell
+python -m py_compile server.py automate_browser.py prepare_browser.py
+python -m unittest -v
+node --check app.js
+node --check bridge/amazon.js
+node --check bridge/local.js
+node --check bridge/worker.js
+node --check bridge/markets.js
+node --test test_ui.js
+```
+
+测试使用模拟数据，不会消耗卖家精灵额度。
+
+## MCP 和官方参考
+
+MCP V2 地址：`https://mcp.sellersprite.com/v2/mcp`
+
+- [卖家精灵 MCP 接口说明](https://www.sellersprite.com/cn/v3/knowledge/feature/mcp-interface-description)
+- [卖家精灵 MCP V1 → V2 迁移教程](https://www.sellersprite.com/cn/v3/knowledge/feature/MCP-V1-V2-Migration-Guide)
+- [卖家精灵插件功能概览](https://www.sellersprite.com/cn/sellersprite-extension)
+- [SellerSprite Chrome Web Store](https://chromewebstore.google.com/detail/sellersprite-amazon-resea/lnbmbgocenenhhhdojdielgnmeflbnfb)
+- [Amazon 以图搜图操作说明](https://m.cifnews.com/article/173082)
+
+## 安全说明
+
+- 服务只监听 `127.0.0.1`。
+- MCP 密钥只从本地 `.env` 读取。
+- `.env`、浏览器配置、下载包、历史数据、用户图片和导出文件不会提交到仓库。
+- 官方扩展包和浏览器包只用于本机运行，不由 Git 管理。

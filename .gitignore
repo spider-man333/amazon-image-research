@@ -1,0 +1,29 @@
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# History, uploads, downloads, browser profiles and inspection files
+/data/
+/.inspect*/
+*.crx
+*.zip
+*.log
+*.csv
+*.xlsx
+
+# Local Python and Node environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Editor and local automation settings
+.vscode/
+.claude/
+.DS_Store
+Thumbs.db
